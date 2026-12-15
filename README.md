@@ -1,4 +1,4 @@
-# PDF RAG Starter
+# PDF Knowledge Base Ingestion with Pinecone
 
 A focused Python project for preparing PDF content for retrieval. It extracts text, splits it into overlapping chunks, and stores those chunks in a Pinecone document index with integrated embeddings.
 
@@ -35,7 +35,7 @@ Copy `.env.example` to `.env`, then set `PINECONE_API_KEY`. The optional `PINECO
 Create the schema-based document index configured for integrated text embeddings:
 
 ```powershell
-python rag.py
+python create_pinecone_index.py
 ```
 
 The setup script creates the index only when it does not already exist. It uses the `llama-text-embed-v2` embedding model and the `chunk_text` field. If an index with the same name already exists, confirm that its schema has the same text field and embedding configuration; the script leaves existing indexes unchanged.
@@ -47,13 +47,13 @@ The PDFs included in the development workspace are intentionally excluded from t
 Preview the number of chunks without uploading:
 
 ```powershell
-python create_rag.py --dry-run
+python ingest_pdfs_to_pinecone.py --dry-run
 ```
 
 Upload the chunks:
 
 ```powershell
-python create_rag.py
+python ingest_pdfs_to_pinecone.py
 ```
 
 Useful options:
@@ -67,14 +67,14 @@ Useful options:
 --dry-run             Extract and count chunks without connecting to Pinecone
 ```
 
-For example, `python create_rag.py --chunk-size 900 --chunk-overlap 100`. Scanned PDFs without an embedded text layer may produce no text and are skipped. Re-running ingestion upserts matching chunk IDs. If a source PDF changes and now produces fewer chunks, the old extra chunk IDs are not automatically deleted; remove stale records from Pinecone before relying on the updated document set.
+For example, `python ingest_pdfs_to_pinecone.py --chunk-size 900 --chunk-overlap 100`. Scanned PDFs without an embedded text layer may produce no text and are skipped. Re-running ingestion upserts matching chunk IDs. If a source PDF changes and now produces fewer chunks, the old extra chunk IDs are not automatically deleted; remove stale records from Pinecone before relying on the updated document set.
 
 ## Project layout
 
 ```text
 .
-├── create_rag.py       # PDF extraction, chunking, and document upsert
-├── rag.py              # Schema-based Pinecone index setup
+├── ingest_pdfs_to_pinecone.py  # PDF extraction, chunking, and document upsert
+├── create_pinecone_index.py    # Schema-based Pinecone index setup
 ├── docs/               # Local PDF inputs (not tracked by Git)
 ├── .env.example        # Configuration template
 └── requirements.txt    # Python dependencies
