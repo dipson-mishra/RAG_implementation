@@ -2,7 +2,7 @@
 
 A focused Python project for preparing PDF content for retrieval. It extracts text, splits it into overlapping chunks, and stores those chunks in a Pinecone document index with integrated embeddings.
 
-> **Scope:** This repository implements document ingestion. It does not yet retrieve passages or generate answers with a language model.
+The project ingests PDFs into Pinecone, retrieves relevant passages for a question, and uses Groq to draft an answer from those passages.
 
 ## How it works
 
@@ -108,4 +108,14 @@ Keep `.env` and API keys private. Rotate any key that has been exposed. Treat th
 
 ## Next steps
 
-Add a semantic search command that retrieves matching chunks, then pass those results to a chat model to complete a question-answering RAG workflow. Further production work could add stale-chunk cleanup, retries, and automated coverage for extraction and chunking.
+Further work could add stale-chunk cleanup, retries, and automated coverage for extraction and chunking.
+
+## Ask questions about your documents
+
+The `rag_project.py` script retrieves the three most relevant chunks from the configured Pinecone namespace and sends them to Groq for an answer grounded in that context. Set `PINECONE_API_KEY` and `GROQ_API_KEY` in `.env`. You can optionally set `PINECONE_INDEX`, `PINECONE_NAMESPACE`, and `GROQ_MODEL`.
+
+After creating the index and ingesting PDFs, run:
+
+```powershell
+python rag_project.py
+```

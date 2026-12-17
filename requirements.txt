@@ -1,3 +1,5 @@
 python-dotenv>=1.0,<2.0
 pinecone>=10.0,<12.0
 PyMuPDF>=1.24
+google-genai
+groq
